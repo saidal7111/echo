@@ -1,125 +1,185 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>استوديو الصدى</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8d8d8">
+<title>Silver Echo — EAX Audio Effects</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:light;--a:#1560d0;--bg:#7f8b99;--c:#e4e7eb;--l:#8f98a4;--t:#151a22;--d:#47505d}
+:root{font-family:Tahoma,Arial,sans-serif;color:#171717;background:#d6d6d6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) center/cover fixed;color:var(--t);font:15px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:480px;margin:auto;padding:12px}
-.box,header,nav{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:12px;margin-bottom:10px}
-header{border-color:var(--a);font-weight:700}
-nav{display:flex;gap:6px;padding:6px}
-nav button{flex:1}
-button{font:inherit;color:var(--t);background:linear-gradient(#fff,#bfc5cd);border:1px solid var(--l);border-radius:7px;padding:9px 12px}
-button.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 28%,#fff)}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row button{flex:1}
-section{display:none}section.on{display:block}
-#rooms{max-height:230px;overflow:auto}
-#rooms button{display:flex;justify-content:space-between;width:100%;margin-bottom:3px}
-label{display:block;color:var(--d);margin-top:8px}output{float:left;color:var(--a)}
-input[type=range]{width:100%;height:34px;accent-color:var(--a)}
-input[type=file],audio{width:100%;margin-bottom:8px}
-canvas{width:100%;height:50px}
-#msg{color:#7a0010}
-.box,nav{box-shadow:inset 0 1px 0 #fff,0 2px 5px #0004}
-header{height:96px;display:flex;flex-direction:column;justify-content:space-between;border-color:#6d747e;background:linear-gradient(115deg,#f7f8fa,#aab1bb 45%,#e9ecef 60%,#8e96a1);box-shadow:0 10px 0 #4b525c,0 16px 14px #0006;margin-bottom:24px;text-align:center}
-.ports{display:flex;gap:10px;justify-content:center;align-items:center}
-.ports i{width:14px;height:14px;border-radius:50%;background:#20242b;border:2px solid #d7dbe0}
-.ports i:first-child{width:8px;height:8px;background:#2f8bff;box-shadow:0 0 8px #2f8bff;border:0}
+body{margin:0;min-height:100vh;padding:12px;background:linear-gradient(#f8f8f8,#c9c9c9)}
+.app{max-width:900px;margin:0 auto;border:3px solid #888;border-radius:7px;background:#eee;box-shadow:0 3px 12px #0005;overflow:hidden}
+.top{height:62px;display:flex;align-items:center;gap:12px;padding:8px 14px;background:linear-gradient(#fff,#ddd);border-bottom:1px solid #999}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px;border:3px solid #333;padding:2px 8px;background:linear-gradient(135deg,#fff,#aaa);box-shadow:inset 0 0 0 2px #777}
+.logo small{display:block;font-size:8px;letter-spacing:2px;text-align:center}
+.top strong{font-size:20px;white-space:nowrap}
+.device{margin-left:auto;max-width:45%;padding:7px;border:2px inset #aaa;background:#fafafa;font-size:14px}
+.panel{padding:14px 16px 18px;background:#f4f4f4}
+.section-title{text-align:center;font-size:18px;padding:9px;border-bottom:1px solid #bbb;color:#333}
+.intro{line-height:1.45;margin:15px 0 20px}
+.checkrow{display:flex;align-items:center;gap:9px;margin:16px 0;font-size:17px}
+.checkrow input{width:19px;height:19px;accent-color:#2777bd}
+.work{background:#d5d5d5;border:1px solid #eee;border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:14px;min-height:245px}
+.field-title{font-size:16px;color:#333;margin-bottom:12px}
+select,input[type=range],button{accent-color:#2474ba}
+select{width:100%;font-size:16px;padding:8px;background:#fff;border:2px inset #aaa}
+.preset-list{height:174px}
+.amount{font-size:15px;margin-bottom:12px}
+output{font-weight:bold}
+input[type=range]{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button,.filebtn{border:2px outset #bbb;border-radius:5px;background:linear-gradient(#fff,#d2d2d2);padding:9px 13px;font-size:14px;color:#111;cursor:pointer}
+button:active{border-style:inset}
+button.primary{background:linear-gradient(#e9f4ff,#a9c8e8)}
+.filebtn input{display:none}
+.eq{margin-top:16px;background:#e3e3e3;border:1px solid #bbb;padding:12px;border-radius:7px}
+.eqgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.eqitem{text-align:center;font-size:12px}
+.eqitem input{display:block;width:100%;margin-top:9px}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(#eee,#c7c7c7);border-top:2px solid #aaa}
+.brand{font-weight:900;font-size:23px;letter-spacing:2px;color:#666;text-shadow:1px 1px white}
+.status{font-size:12px;color:#444;min-height:16px;margin-top:10px}
+.hidden{display:none!important}
+body.custom-bg{background-size:cover;background-position:center;background-attachment:fixed}
+@media(max-width:650px){body{padding:5px}.top{gap:7px;padding:7px}.logo{font-size:19px}.top strong{font-size:16px}.device{font-size:11px;max-width:42%}.work{grid-template-columns:1fr;gap:13px}.preset-list{height:120px}.eqgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.footer{padding:10px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
-<main>
-<header>استوديو الصدى<div class="ports"><i></i><i></i><i></i><i></i><i></i></div></header>
-<nav><button data-t="fx" class="on">المؤثرات</button><button data-t="eq">المعادل</button><button data-t="pl">المشغّل</button><button data-t="th">الشكل</button></nav>
-<section id="fx" class="on">
-<div class="box" id="rooms"></div>
-<div class="box" id="eax"><button id="power" class="on">التأثير شغّال</button>
-<div class="row"><button id="wide" class="on">توسيع</button><button id="warm">دفء</button><button id="bass">بيس</button><button id="max">MAX</button></div></div>
-<div class="box" id="mic"><div class="row"><button id="monitor">تشغيل المايك</button></div></div>
+<main class="app">
+<header class="top">
+  <div class="logo">EAX<small>ADVANCED HD</small></div>
+  <strong id="settingsTitle">Settings</strong>
+  <select class="device" aria-label="Sound device"><option>SB 2ZS (8000)</option></select>
+</header>
+<div class="section-title">✦ <span id="effectsTitle">Effects</span></div>
+<section class="panel">
+  <p class="intro" id="intro">Audio Effects are high quality music enhancement effects created by the audio engine.</p>
+  <label class="checkrow"><input id="enabled" type="checkbox" checked> <span id="enableLabel">Enable Audio Effects</span></label>
+  <div class="work">
+    <div>
+      <div class="field-title" id="environmentTitle">Environment</div>
+      <select id="environment" class="preset-list" size="6">
+        <option>Church</option><option>Concert Hall</option><option>Garage</option><option selected>Haunted Cavern</option><option>Indoor Arena</option><option>Jazz Club</option><option>Living Room</option><option>Stone Corridor</option><option>Underwater</option>
+      </select>
+    </div>
+    <div>
+      <div class="field-title" id="activePresetTitle">Active Preset</div>
+      <select id="activePreset">
+        <option>Haunted Cavern</option><option>Church</option><option>Concert Hall</option><option>Garage</option><option>Indoor Arena</option><option>Jazz Club</option><option>Living Room</option><option>Stone Corridor</option><option>Underwater</option>
+      </select>
+      <div class="actions">
+        <button id="applyPreset">Apply preset</button>
+        <button id="reset">Default</button>
+      </div>
+    </div>
+    <div>
+      <div class="amount"><span id="effectsAmount">Effects Amount</span>: <output id="echoValue">250</output></div>
+      <input id="echo" type="range" min="0" max="500" value="250">
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span>0</span><span>500</span></div>
+      <div class="amount" style="margin-top:18px"><span id="volumeLabel">Output level</span>: <output id="volumeValue">80</output></div>
+      <input id="volume" type="range" min="0" max="100" value="80">
+    </div>
+  </div>
+  <div class="eq">
+    <div class="field-title">Frequency / EQ</div>
+    <div class="eqgrid">
+      <label class="eqitem">60 Hz<input type="range" min="-12" max="12" value="0" data-freq="60"></label>
+      <label class="eqitem">250 Hz<input type="range" min="-12" max="12" value="0" data-freq="250"></label>
+      <label class="eqitem">1 kHz<input type="range" min="-12" max="12" value="0" data-freq="1000"></label>
+      <label class="eqitem">4 kHz<input type="range" min="-12" max="12" value="0" data-freq="4000"></label>
+      <label class="eqitem">12 kHz<input type="range" min="-12" max="12" value="0" data-freq="12000"></label>
+    </div>
+  </div>
+  <div class="actions">
+    <label class="filebtn" id="musicLabel"><span id="musicLabelText">Choose music</span><input id="music" type="file" accept="audio/*"></label>
+    <button id="play" class="primary">▶ Play</button>
+    <button id="mic" class="primary">🎙 Start microphone</button>
+    <label class="filebtn" id="bgLabel"><span id="bgLabelText">Change background</span><input id="background" type="file" accept="image/*"></label>
+    <button id="language">العربية</button>
+  </div>
+  <audio id="audio" controls class="hidden" style="width:100%;margin-top:12px"></audio>
+  <div class="status" id="status" role="status">Ready. Select a music file or start the microphone.</div>
 </section>
-<section id="eq"><div class="box" id="eqbox"></div></section>
-<section id="pl"><div class="box"><input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav"><audio id="player" controls playsinline></audio><div id="vol"></div></div></section>
-<section id="th"><div class="box"><div class="row" id="colors"></div><label>خلفية من صورك<input type="file" id="wall" accept="image/*"></label></div></section>
-<div class="box"><canvas id="meter" width="300" height="50"></canvas></div>
-<div id="msg" role="status"></div>
+<footer class="footer"><button id="defaultBottom">Default</button><span class="brand">CREATIVE</span></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),on=(e,v)=>e.classList.toggle('on',v),say=t=>$('msg').textContent=t;
-// name, decay seconds, delay ms, feedback, echo level
-const R=[['الكهف المسكون',10,360,.66,1.1],['قاعة حفلات',3.9,120,.25,.3],['مسجد كبير',6,420,.45,.4],['ملعب مغلق',7,300,.4,.5],['كنيسة',4.5,160,.3,.3],['كراج',1.6,70,.35,.35],['حمّام',1.4,40,.3,.3],['وادي',5,620,.68,1]];
-const S={room:0,amt:100,fx:true,wide:true,warm:false,bass:false,vol:100,boost:0,eq:[0,0,0,0,0]};
-let ctx,n,stream,src,url;
-function slider(box,text,min,max,val,unit,fn){
-  const l=document.createElement('label'),o=document.createElement('output'),i=document.createElement('input');
-  i.type='range';i.min=min;i.max=max;i.value=val;o.textContent=val+unit;
-  i.oninput=()=>{o.textContent=i.value+unit;fn(+i.value);apply()};
-  l.append(text,o,i);box.append(l);return v=>{i.value=v;i.oninput()};
-}
-const setAmt=slider($('eax'),'قوة التأثير',0,100,100,'%',v=>S.amt=v);
-slider($('mic'),'تقوية المايك',0,20,0,' dB',v=>S.boost=v);
-slider($('vol'),'صوت الأغنية',0,150,100,'%',v=>S.vol=v);
-['60','250','1k','4k','12k'].forEach((f,x)=>slider($('eqbox'),f+' Hz',-12,12,0,' dB',v=>S.eq[x]=v));
-function impulse(sec){
-  const len=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,len,ctx.sampleRate);
-  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2)}
-  return b;
-}
-function init(){
-  if(ctx){ctx.resume();return}
-  try{navigator.audioSession.type='play-and-record'}catch(e){}
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const G=()=>ctx.createGain(),F=(t,f)=>{const q=ctx.createBiquadFilter();q.type=t;q.frequency.value=f;return q};
-  n={song:G(),mic:G(),inp:G(),eq:[60,250,1000,4000,12000].map((f,x)=>F(x==0?'lowshelf':x==4?'highshelf':'peaking',f)),
-    bass:F('lowshelf',120),warm:F('highshelf',3500),dry:G(),conv:ctx.createConvolver(),wet:G(),dl:ctx.createDelay(1),fb:G(),echo:G(),
-    split:ctx.createChannelSplitter(2),merge:ctx.createChannelMerger(2),side:ctx.createDelay(.1),comp:ctx.createDynamicsCompressor(),an:ctx.createAnalyser()};
-  n.song.connect(n.inp);n.mic.connect(n.inp);
-  let last=n.inp;[...n.eq,n.bass,n.warm].forEach(q=>{last.connect(q);last=q});
-  last.connect(n.dry).connect(n.comp);
-  last.connect(n.dl);n.dl.connect(n.fb).connect(n.dl);n.dl.connect(n.echo);
-  n.echo.connect(n.comp);n.echo.connect(n.conv);last.connect(n.conv);
-  n.conv.connect(n.wet).connect(n.split);
-  n.split.connect(n.merge,0,0);n.split.connect(n.side,1);n.side.connect(n.merge,0,1);
-  n.merge.connect(n.comp);n.comp.connect(n.an).connect(ctx.destination);
-  ctx.createMediaElementSource($('player')).connect(n.song);
-  room(S.room);draw();
-}
-function apply(){
-  if(!n)return;
-  const r=R[S.room],a=S.fx?S.amt/100:0;
-  n.wet.gain.value=a*5;n.dry.gain.value=1-a*.7;n.echo.gain.value=a*r[4]*1.4;n.fb.gain.value=r[3];
-  n.dl.delayTime.value=r[2]/1000;n.side.delayTime.value=S.wide?.025:0;
-  n.bass.gain.value=S.bass?10:0;n.warm.gain.value=S.warm?-9:0;
-  n.eq.forEach((q,x)=>q.gain.value=S.eq[x]);
-  n.song.gain.value=S.vol/100;n.mic.gain.value=Math.pow(10,S.boost/20);
-}
-function room(i){S.room=i;[...$('rooms').children].forEach((b,x)=>on(b,x==i));if(n){n.conv.buffer=impulse(R[i][1]);apply()}}
-R.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML='<span>'+r[0]+'</span><span>'+r[1]+'s</span>';b.onclick=()=>{init();room(i)};$('rooms').append(b)});
-room(0);
-$('power').onclick=()=>{init();S.fx=!S.fx;on($('power'),S.fx);$('power').textContent=S.fx?'التأثير شغّال':'التأثير مطفي';apply()};
-for(const k of ['wide','warm','bass'])$(k).onclick=()=>{init();S[k]=!S[k];on($(k),S[k]);apply()};
-$('max').onclick=()=>{init();if(!S.fx)$('power').onclick();setAmt(100)};
-$('monitor').onclick=async()=>{
-  init();
-  if(stream){stream.getTracks().forEach(t=>t.stop());src.disconnect();stream=null}
-  else try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});src=ctx.createMediaStreamSource(stream);src.connect(n.mic);say('البس سماعة عشان ما يطلع صفير.')}
-  catch(e){say('المايك مرفوض. اسمح له من إعدادات المتصفح.')}
-  on($('monitor'),!!stream);$('monitor').textContent=stream?'إيقاف المايك':'تشغيل المايك';
+const $=id=>document.getElementById(id);
+let ctx, source, stream, delay, feedback, wet, dry, master, filters=[], playing=false, micOn=false, bgUrl=null;
+const presets={
+ "Church":{echo:390,delay:.34,feedback:.48},
+ "Concert Hall":{echo:300,delay:.26,feedback:.38},
+ "Garage":{echo:180,delay:.12,feedback:.25},
+ "Haunted Cavern":{echo:450,delay:.42,feedback:.58},
+ "Indoor Arena":{echo:330,delay:.29,feedback:.4},
+ "Jazz Club":{echo:140,delay:.16,feedback:.2},
+ "Living Room":{echo:80,delay:.1,feedback:.12},
+ "Stone Corridor":{echo:410,delay:.37,feedback:.52},
+ "Underwater":{echo:360,delay:.31,feedback:.45}
 };
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('player').src=url};
-$('player').onplay=init;
-document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>on(b,b==e.target));document.querySelectorAll('section').forEach(s=>on(s,s.id==t))};
-for(const [name,c] of [['أزرق','#1560d0'],['أحمر','#c0143c'],['بنفسجي','#8b5cf6'],['فضي','#5d6673']]){const b=document.createElement('button');b.textContent=name;b.style.borderColor=c;b.onclick=()=>document.documentElement.style.setProperty('--a',c);$('colors').append(b)}
-$('wall').onchange=e=>{const f=e.target.files[0];if(f)document.body.style.backgroundImage=`url(${URL.createObjectURL(f)})`};
-function draw(){
-  const g=$('meter').getContext('2d'),d=new Uint8Array(n.an.frequencyBinCount);n.an.getByteFrequencyData(d);
-  g.clearRect(0,0,300,50);g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--a');
-  for(let i=0;i<30;i++)g.fillRect(i*10,50-d[i*12]/5,7,d[i*12]/5);
-  requestAnimationFrame(draw);
+function setStatus(t){$('status').textContent=t}
+function setup(){
+ if(ctx)return;
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ delay=ctx.createDelay(1.5); feedback=ctx.createGain(); wet=ctx.createGain(); dry=ctx.createGain(); master=ctx.createGain();
+ delay.connect(feedback);feedback.connect(delay);delay.connect(wet);
+ dry.connect(master);wet.connect(master);master.connect(ctx.destination);
+ let prev=null;
+ [60,250,1000,4000,12000].forEach((f,i)=>{
+   const b=ctx.createBiquadFilter();b.type=i===0?'lowshelf':i===4?'highshelf':'peaking';b.frequency.value=f;b.Q.value=.8;b.gain.value=0;
+   if(prev)prev.connect(b);else {dry.disconnect();dry.connect(b)}
+   prev=b;filters.push(b);
+ });
+ prev.connect(master);
+ applyAudioSettings();
 }
+function applyAudioSettings(){
+ if(!ctx)return;
+ const amount=Number($('echo').value),strength=amount/500;
+ delay.delayTime.value=.06+strength*.48;
+ feedback.gain.value=Math.min(.78,strength*.72);
+ wet.gain.value=$('enabled').checked?strength*.85:0;
+ dry.gain.value=$('enabled').checked?1:1;
+ master.gain.value=Number($('volume').value)/100;
+}
+function connectInput(node){
+ setup(); if(source){try{source.disconnect()}catch(e){}}
+ source=node;node.connect(dry);node.connect(delay);applyAudioSettings();
+}
+$('music').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ $('audio').src=URL.createObjectURL(file);$('audio').classList.remove('hidden');
+ try{setup();await ctx.resume();if(!source||source.mediaElement!==$('audio')){const s=ctx.createMediaElementSource($('audio'));s.mediaElement=$('audio');connectInput(s)}
+ setStatus('Loaded: '+file.name)}catch(err){setStatus('Audio could not start: '+err.message)}
+});
+$('audio').addEventListener('play',()=>{setup();ctx.resume();});
+$('play').onclick=()=>{if(!$('audio').src){setStatus('Choose a music file first.');return} if($('audio').paused){$('audio').play();$('play').textContent='Ⅱ Pause'}else{$('audio').pause();$('play').textContent='▶ Play'}};
+$('mic').onclick=async()=>{
+ try{
+  if(!micOn){setup();await ctx.resume();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+   const node=ctx.createMediaStreamSource(stream);connectInput(node);micOn=true;$('mic').textContent='■ Stop microphone';setStatus('Microphone effects active inside this page.');}
+  else{stream.getTracks().forEach(t=>t.stop());stream=null;micOn=false;$('mic').textContent='🎙 Start microphone';setStatus('Microphone stopped.');}
+ }catch(e){setStatus('Microphone unavailable or permission denied: '+e.message)}
+};
+$('echo').oninput=()=>{$('echoValue').value=$('echo').value;applyAudioSettings()};
+$('volume').oninput=()=>{$('volumeValue').value=$('volume').value;applyAudioSettings()};
+$('enabled').onchange=applyAudioSettings;
+document.querySelectorAll('[data-freq]').forEach(el=>el.oninput=()=>{setup();filters[Array.from(document.querySelectorAll('[data-freq]')).indexOf(el)].gain.value=el.value});
+function choosePreset(name){const p=presets[name];if(!p)return;$('echo').value=p.echo;$('echoValue').value=p.echo;applyAudioSettings();$('activePreset').value=name;$('environment').value=name;setStatus('Preset selected: '+name)}
+$('environment').onchange=e=>choosePreset(e.target.value);
+$('applyPreset').onclick=()=>choosePreset($('activePreset').value);
+function reset(){ $('echo').value=0;$('echoValue').value=0;$('volume').value=80;$('volumeValue').value=80;$('enabled').checked=true;document.querySelectorAll('[data-freq]').forEach(x=>x.value=0);filters.forEach(f=>f.gain.value=0);choosePreset('Haunted Cavern');$('echo').value=0;$('echoValue').value=0;applyAudioSettings(); }
+$('reset').onclick=reset;$('defaultBottom').onclick=reset;
+$('background').onchange=e=>{const f=e.target.files[0];if(!f)return;if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=URL.createObjectURL(f);document.body.style.backgroundImage=`url("${bgUrl}")`;document.body.classList.add('custom-bg')};
+let ar=false;
+$('language').onclick=()=>{
+ ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+ const vals=ar?{settingsTitle:'الإعدادات',effectsTitle:'المؤثرات',intro:'مؤثرات صوتية لتحسين الموسيقى والصوت.',enableLabel:'تفعيل المؤثرات الصوتية',environmentTitle:'البيئة',activePresetTitle:'الإعداد النشط',effectsAmount:'قوة المؤثرات',volumeLabel:'مستوى الإخراج',musicLabelText:'اختيار موسيقى',bgLabelText:'تغيير الخلفية'}:{settingsTitle:'Settings',effectsTitle:'Effects',intro:'Audio Effects are high quality music enhancement effects created by the audio engine.',enableLabel:'Enable Audio Effects',environmentTitle:'Environment',activePresetTitle:'Active Preset',effectsAmount:'Effects Amount',volumeLabel:'Output level',musicLabelText:'Choose music',bgLabelText:'Change background'};
+ Object.keys(vals).forEach(k=>$(k).textContent=vals[k]);$('language').textContent=ar?'English':'العربية';
+ $('mic').textContent=ar?(micOn?'إيقاف المايك':'تشغيل المايك'):(micOn?'■ Stop microphone':'🎙 Start microphone');
+ $('play').textContent=ar?($('audio').paused?'▶ تشغيل':'Ⅱ إيقاف مؤقت'):($('audio').paused?'▶ Play':'Ⅱ Pause');
+};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
